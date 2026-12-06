@@ -3,7 +3,7 @@
 # MAGIC <div style="background:linear-gradient(135deg,#2A9D8F 0%,#0077B6 100%);color:#fff;padding:44px 38px;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 24px rgba(42,157,143,.25)">
 # MAGIC   <div style="font-size:.85em;text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:8px">Spark Declarative Pipelines · bootstrap · ~2 min</div>
 # MAGIC   <h1 style="font-size:2.4em;margin:0 0 14px;line-height:1.15;font-weight:700">Download the full course (EN)</h1>
-# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">This notebook is the entry point. Paste your <strong>access key</strong> and run all cells — the <strong>9 course notebooks + the Athena AI assistant</strong> in English will appear in your workspace.</p>
+# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">This notebook is the entry point. Paste your <strong>access key</strong> and run all cells — the <strong>10 course notebooks, the Genie Code skill and the full project</strong> in English will appear in your workspace.</p>
 # MAGIC </div>
 
 # COMMAND ----------
@@ -15,7 +15,7 @@
 # MAGIC     <li>Downloads an <strong>encrypted payload</strong> from a public repository</li>
 # MAGIC     <li>Asks for your <strong>access key</strong> (delivered after purchase)</li>
 # MAGIC     <li>Decrypts it in memory — the key never leaves your workspace</li>
-# MAGIC     <li>Materializes the notebooks in <code>sdp/en/</code> and persists the key for the Athena AI assistant</li>
+# MAGIC     <li>Writes the notebooks to <code>sdp/en/</code> and the project to <code>sdp/projeto/</code></li>
 # MAGIC   </ol>
 # MAGIC </div>
 # MAGIC <div style="padding:14px 20px;border-radius:8px;border-left:5px solid #C73E1D;background:#FFF0EC;font-family:-apple-system,sans-serif;margin:12px 0">
@@ -120,23 +120,6 @@ print(f"   Notebooks:  {metadata.get('notebook_count', len(bundle.get('notebooks
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## Persist the key (for the Athena AI assistant)
-
-# COMMAND ----------
-
-try:
-    _current_user = spark.sql("SELECT current_user()").first()[0]
-    _key_path = f"/Workspace/Users/{_current_user}/.sdp_en_key"
-    with open(_key_path, "w") as _kf:
-        _kf.write(ACCESS_KEY.strip())
-    print(f"🔑 Key persisted at {_key_path} — the assistant notebook (Athena) will load it automatically.")
-except Exception as exc:
-    print(f"⚠️  Could not persist the key automatically ({exc}). "
-          f"Set SKILL_ACCESS_KEY manually in the assistant notebook if needed.")
-
-# COMMAND ----------
-
-# MAGIC %md
 # MAGIC ## Materialize the notebooks in the workspace
 
 # COMMAND ----------
@@ -185,7 +168,7 @@ for lang, names in sorted(by_lang.items()):
 # MAGIC %md
 # MAGIC ## Materialize the FULL PROJECT (folder `projeto/`)
 # MAGIC
-# MAGIC The whole course narrates a real engineering project — config YAMLs, Python classes, tests and the project assistant. The cells below download and install that project into your workspace with **per-file integrity verification** (SHA-256). Note: the project content is in Portuguese (PT-BR).
+# MAGIC The whole course narrates a real engineering project — config YAMLs, Python classes and tests. The cells below download and install that project into your workspace with **per-file integrity verification** (SHA-256). Note: the project content is in Portuguese (PT-BR).
 
 # COMMAND ----------
 
@@ -232,5 +215,5 @@ print(f"Start with the notebook: projeto/00_ABRA_AQUI")
 # MAGIC <div style="background:linear-gradient(135deg,#2A9D8F,#0077B6);color:#fff;padding:28px 32px;border-radius:14px;font-family:-apple-system,sans-serif;margin:24px 0;text-align:center">
 # MAGIC   <div style="font-size:2.4em;margin-bottom:8px">🎉</div>
 # MAGIC   <h2 style="margin:0 0 12px;color:#fff;font-size:1.6em;border:none">All set!</h2>
-# MAGIC   <p style="margin:0;font-size:1.05em;opacity:.95;line-height:1.55">Open the <strong>sdp/</strong> folder in your workspace.<br>Start with the first notebook in <code>en/</code> and follow the numbering order. The last one (<code>10_assistant_ai_athena</code>) connects you to Athena, the course's AI assistant.<br>The <strong>full project</strong> lives in <code>sdp/projeto/</code> — open <code>00_ABRA_AQUI</code> (project content is in PT-BR).</p>
+# MAGIC   <p style="margin:0;font-size:1.05em;opacity:.95;line-height:1.55">Open the <strong>sdp/</strong> folder in your workspace.<br>Start with the first notebook in <code>en/</code> and follow the numbering order. At the top of each notebook, the Genie Code section shows how to set up your study partner.<br>The <strong>full project</strong> lives in <code>sdp/projeto/</code> — open <code>00_ABRA_AQUI</code> (project content is in PT-BR).</p>
 # MAGIC </div>
