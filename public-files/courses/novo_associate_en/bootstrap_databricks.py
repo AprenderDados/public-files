@@ -3,7 +3,7 @@
 # MAGIC <div style="background:linear-gradient(135deg,#0077B6 0%,#2A9D8F 100%);color:#fff;padding:44px 38px;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 24px rgba(0,119,182,.25)">
 # MAGIC   <div style="font-size:.85em;text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:8px">Novo Associate 2026 · bootstrap · ~2 min</div>
 # MAGIC   <h1 style="font-size:2.4em;margin:0 0 14px;line-height:1.15;font-weight:700">Download full course (English)</h1>
-# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">This notebook is your entry point. Paste your <strong>access key</strong> and run all cells — the <strong>19 notebooks</strong> of the English course will appear in your workspace.</p>
+# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">This notebook is your entry point. Paste your <strong>access key</strong> and run all cells. The <strong>20 notebooks</strong> of the course, lessons 00 to 19, will appear in your workspace.</p>
 # MAGIC </div>
 
 # COMMAND ----------
@@ -12,10 +12,10 @@
 # MAGIC <div style="background:#fff;border:2px solid #0077B6;border-radius:10px;padding:24px 28px;font-family:-apple-system,sans-serif;margin:18px 0">
 # MAGIC   <h3 style="margin:0 0 12px;color:#0077B6;font-size:1.2em">📋 What this notebook does</h3>
 # MAGIC   <ol style="margin:0;padding-left:22px;color:#1D1F23;line-height:1.7">
-# MAGIC     <li>Downloads an <strong>encrypted payload</strong> (~700 KB) from a public repository</li>
+# MAGIC     <li>Downloads an <strong>encrypted payload</strong> (~2 MB) from a public repository</li>
 # MAGIC     <li>Asks for your <strong>access key</strong> (delivered after purchase)</li>
-# MAGIC     <li>Decrypts in memory — your key never leaves your workspace</li>
-# MAGIC     <li>Materializes 19 notebooks into <code>novo_associate/</code></li>
+# MAGIC     <li>Decrypts in memory, and your key never leaves your workspace</li>
+# MAGIC     <li>Writes the 20 lesson notebooks, the M3 support notebooks (<code>m3_demo/</code>) and the Genie Code skills (<code>genie/</code>) into <code>novo_associate/</code></li>
 # MAGIC   </ol>
 # MAGIC </div>
 # MAGIC <div style="padding:14px 20px;border-radius:8px;border-left:5px solid #C73E1D;background:#FFF0EC;font-family:-apple-system,sans-serif;margin:12px 0">
@@ -111,7 +111,7 @@ metadata = bundle.get("metadata", {})
 print(f"\n✅ Valid key.")
 print(f"   Course:     {metadata.get('course', '?')}")
 print(f"   Languages:  {', '.join(metadata.get('languages', []))}")
-print(f"   Notebooks:  {metadata.get('notebook_count', len(bundle.get('notebooks', {})))}")
+print(f"   Files:      {metadata.get('notebook_count', len(bundle.get('notebooks', {})))}")
 
 
 # COMMAND ----------
@@ -155,7 +155,7 @@ for rel_path, content in bundle["notebooks"].items():
         f.write(content)
     written.append(final_path)
 
-print(f"✅ Written {len(written)} notebooks to {target_root}\n")
+print(f"✅ Written {len(written)} files to {target_root}\n")
 for name in sorted(written):
     print(f"   - {name}")
 

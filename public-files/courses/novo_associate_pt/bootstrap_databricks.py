@@ -3,7 +3,7 @@
 # MAGIC <div style="background:linear-gradient(135deg,#0077B6 0%,#2A9D8F 100%);color:#fff;padding:44px 38px;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 24px rgba(0,119,182,.25)">
 # MAGIC   <div style="font-size:.85em;text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:8px">Novo Associate 2026 · bootstrap · ~2 min</div>
 # MAGIC   <h1 style="font-size:2.4em;margin:0 0 14px;line-height:1.15;font-weight:700">Baixar curso completo (PT-BR)</h1>
-# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">Este notebook é a porta de entrada. Cole sua <strong>chave de acesso</strong> e rode todas as células — os <strong>22 notebooks</strong> do curso em português vão aparecer no seu workspace. A versão em inglês sai em breve.</p>
+# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">Este notebook é a porta de entrada. Cole sua <strong>chave de acesso</strong> e rode todas as células. Os <strong>20 cadernos</strong> do curso, das aulas 00 a 19, vão aparecer no seu workspace.</p>
 # MAGIC </div>
 
 # COMMAND ----------
@@ -12,10 +12,10 @@
 # MAGIC <div style="background:#fff;border:2px solid #0077B6;border-radius:10px;padding:24px 28px;font-family:-apple-system,sans-serif;margin:18px 0">
 # MAGIC   <h3 style="margin:0 0 12px;color:#0077B6;font-size:1.2em">📋 O que este notebook faz</h3>
 # MAGIC   <ol style="margin:0;padding-left:22px;color:#1D1F23;line-height:1.7">
-# MAGIC     <li>Baixa um <strong>payload criptografado</strong> (~680 KB) de um repositório público</li>
+# MAGIC     <li>Baixa um <strong>payload criptografado</strong> (~2 MB) de um repositório público</li>
 # MAGIC     <li>Pede sua <strong>chave de acesso</strong> (entregue após a compra)</li>
-# MAGIC     <li>Descriptografa em memória — a chave nunca sai do seu workspace</li>
-# MAGIC     <li>Materializa os 22 notebooks em <code>novo_associate/</code></li>
+# MAGIC     <li>Descriptografa em memória, e a chave nunca sai do seu workspace</li>
+# MAGIC     <li>Grava em <code>novo_associate/</code> os 20 cadernos, os notebooks de apoio da M3 (<code>m3_demo/</code>) e as skills do Genie Code (<code>genie/</code>)</li>
 # MAGIC   </ol>
 # MAGIC </div>
 # MAGIC <div style="padding:14px 20px;border-radius:8px;border-left:5px solid #C73E1D;background:#FFF0EC;font-family:-apple-system,sans-serif;margin:12px 0">
@@ -111,7 +111,7 @@ metadata = bundle.get("metadata", {})
 print(f"\n✅ Chave válida.")
 print(f"   Curso:      {metadata.get('course', '?')}")
 print(f"   Idiomas:    {', '.join(metadata.get('languages', []))}")
-print(f"   Notebooks:  {metadata.get('notebook_count', len(bundle.get('notebooks', {})))}")
+print(f"   Arquivos:   {metadata.get('notebook_count', len(bundle.get('notebooks', {})))}")
 
 
 # COMMAND ----------
@@ -156,7 +156,7 @@ for rel_path, content in bundle["notebooks"].items():
         f.write(content)
     written.append(final_path)
 
-print(f"✅ Gravados {len(written)} notebooks em {target_root}\n")
+print(f"✅ Gravados {len(written)} arquivos em {target_root}\n")
 for name in sorted(written):
     print(f"   - {name}")
 
