@@ -3,7 +3,7 @@
 # MAGIC <div style="background:linear-gradient(135deg,#C73E1D 0%,#E63946 100%);color:#fff;padding:44px 38px;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 24px rgba(199,62,29,.25)">
 # MAGIC   <div style="font-size:.85em;text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:8px">Professional Data Engineer 2 · bootstrap · ~2 min</div>
 # MAGIC   <h1 style="font-size:2.4em;margin:0 0 14px;line-height:1.15;font-weight:700">Download the full course (EN)</h1>
-# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">This notebook is the entry point. Paste your <strong>access key</strong> and run every cell — the <strong>11 notebooks + Athena assistant</strong> of the English course will appear in your workspace.</p>
+# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">This notebook is your entry point. Paste your <strong>access key</strong> and run all cells. The <strong>course notebooks and the Genie Code skill</strong> will appear in your workspace.</p>
 # MAGIC </div>
 
 # COMMAND ----------
@@ -14,8 +14,8 @@
 # MAGIC   <ol style="margin:0;padding-left:22px;color:#1D1F23;line-height:1.7">
 # MAGIC     <li>Downloads an <strong>encrypted payload</strong> from a public repository</li>
 # MAGIC     <li>Asks for your <strong>access key</strong> (delivered after purchase)</li>
-# MAGIC     <li>Decrypts in memory — the key never leaves your workspace</li>
-# MAGIC     <li>Materializes the 11 notebooks + Athena assistant in <code>professional_de2/en/</code></li>
+# MAGIC     <li>Decrypts in memory, and the key never leaves your workspace</li>
+# MAGIC     <li>Writes the notebooks and the <code>genie/</code> folder, with the Genie Code skill, into <code>professional_de2/en/</code></li>
 # MAGIC   </ol>
 # MAGIC </div>
 # MAGIC <div style="padding:14px 20px;border-radius:8px;border-left:5px solid #C73E1D;background:#FFF0EC;font-family:-apple-system,sans-serif;margin:12px 0">
@@ -111,7 +111,7 @@ metadata = bundle.get("metadata", {})
 print(f"\n✅ Valid key.")
 print(f"   Course:     {metadata.get('course', '?')}")
 print(f"   Languages:  {', '.join(metadata.get('languages', []))}")
-print(f"   Notebooks:  {metadata.get('notebook_count', len(bundle.get('notebooks', {})))}")
+print(f"   Files:      {metadata.get('notebook_count', len(bundle.get('notebooks', {})))}")
 
 # COMMAND ----------
 
@@ -146,7 +146,7 @@ for rel_path, content in bundle["notebooks"].items():
         f.write(content)
     written.append(rel_path)
 
-print(f"✅ Wrote {len(written)} notebooks to {target_root}\n")
+print(f"✅ Wrote {len(written)} files to {target_root}\n")
 
 by_lang: dict[str, list[str]] = {}
 for rel_path in written:
@@ -154,7 +154,7 @@ for rel_path in written:
     by_lang.setdefault(lang, []).append(name)
 
 for lang, names in sorted(by_lang.items()):
-    print(f"📂 {lang}/ ({len(names)} notebooks)")
+    print(f"📂 {lang}/ ({len(names)} files)")
     for name in sorted(names):
         print(f"   - {name}")
 
@@ -164,5 +164,5 @@ for lang, names in sorted(by_lang.items()):
 # MAGIC <div style="background:linear-gradient(135deg,#C73E1D,#E63946);color:#fff;padding:28px 32px;border-radius:14px;font-family:-apple-system,sans-serif;margin:24px 0;text-align:center">
 # MAGIC   <div style="font-size:2.4em;margin-bottom:8px">🎉</div>
 # MAGIC   <h2 style="margin:0 0 12px;color:#fff;font-size:1.6em;border:none">All set!</h2>
-# MAGIC   <p style="margin:0;font-size:1.05em;opacity:.95;line-height:1.55">Open the <strong>professional_de2/</strong> folder in your workspace.<br>Start with the first notebook in <code>en/</code> and follow the numbers in order.</p>
+# MAGIC   <p style="margin:0;font-size:1.05em;opacity:.95;line-height:1.55">Open the <strong>professional_de2/</strong> folder in your workspace.<br>Start with the first notebook in <code>en/</code> and follow the numbers in order.<br><br>At the top of each notebook, the Genie Code section shows how to use Genie as your study partner.</p>
 # MAGIC </div>

@@ -3,7 +3,7 @@
 # MAGIC <div style="background:linear-gradient(135deg,#0077B6 0%,#2A9D8F 100%);color:#fff;padding:44px 38px;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 24px rgba(0,119,182,.25)">
 # MAGIC   <div style="font-size:.85em;text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:8px">PySpark no Databricks Free · bootstrap · ~2 min</div>
 # MAGIC   <h1 style="font-size:2.4em;margin:0 0 14px;line-height:1.15;font-weight:700">Baixar curso completo (PT-BR)</h1>
-# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">Este notebook é a porta de entrada. Cole sua <strong>chave de acesso</strong> e rode todas as células — os <strong>13 notebooks do curso</strong> + <strong>assistente AI Athena</strong> em português vão aparecer no seu workspace.</p>
+# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">Este notebook é a porta de entrada. Cole sua <strong>chave de acesso</strong> e rode todas as células. Os <strong>cadernos do curso e a skill do Genie Code</strong> vão aparecer no seu workspace.</p>
 # MAGIC </div>
 
 # COMMAND ----------
@@ -14,8 +14,8 @@
 # MAGIC   <ol style="margin:0;padding-left:22px;color:#1D1F23;line-height:1.7">
 # MAGIC     <li>Baixa um <strong>payload criptografado</strong> de um repositório público</li>
 # MAGIC     <li>Pede sua <strong>chave de acesso</strong> (entregue após a compra)</li>
-# MAGIC     <li>Descriptografa em memória — a chave nunca sai do seu workspace</li>
-# MAGIC     <li>Materializa os 13 notebooks em <code>pyspark_free/pt_br/</code> + <code>_assistant_runtime.py</code> (assistente AI Athena)</li>
+# MAGIC     <li>Descriptografa em memória, e a chave nunca sai do seu workspace</li>
+# MAGIC     <li>Grava os cadernos e a pasta <code>genie/</code>, com a skill do Genie Code, em <code>pyspark_free/pt_br/</code></li>
 # MAGIC   </ol>
 # MAGIC </div>
 # MAGIC <div style="padding:14px 20px;border-radius:8px;border-left:5px solid #C73E1D;background:#FFF0EC;font-family:-apple-system,sans-serif;margin:12px 0">
@@ -111,7 +111,7 @@ metadata = bundle.get("metadata", {})
 print(f"\n✅ Chave válida.")
 print(f"   Curso:      {metadata.get('course', '?')}")
 print(f"   Idiomas:    {', '.join(metadata.get('languages', []))}")
-print(f"   Notebooks:  {metadata.get('notebook_count', len(bundle.get('notebooks', {})))}")
+print(f"   Arquivos:   {metadata.get('notebook_count', len(bundle.get('notebooks', {})))}")
 
 # COMMAND ----------
 
@@ -128,6 +128,13 @@ notebook_path = (
 target_root = "/Workspace" + os.path.dirname(notebook_path) + "/pyspark_free"
 os.makedirs(target_root, exist_ok=True)
 
+# O assistente Athena saiu do curso em 07/12/2026. Apaga só os dois arquivos antigos dele, se existirem.
+for _velho in ("pt_br/06_assistente_ai_athena.py", "pt_br/_assistant_runtime.py"):
+    _p = os.path.join(target_root, _velho)
+    if os.path.exists(_p):
+        os.remove(_p)
+        print(f"  🗑  removido (o Athena saiu do curso): {_velho}")
+
 written = []
 for rel_path, content in bundle["notebooks"].items():
     target = os.path.join(target_root, rel_path)
@@ -136,21 +143,7 @@ for rel_path, content in bundle["notebooks"].items():
         f.write(content)
     written.append(rel_path)
 
-print(f"✅ Gravados {len(written)} notebooks em {target_root}\n")
-
-# Persiste a chave no workspace do aluno para o _assistant_runtime pegar
-# automaticamente em qualquer notebook do curso. Roda silencioso; se falhar,
-# o aluno ainda pode definir SKILL_ACCESS_KEY manualmente.
-try:
-    _current_user = spark.sql("SELECT current_user()").first()[0]
-    _key_path = f"/Workspace/Users/{_current_user}/.pyspark_databricks_free_key"
-    with open(_key_path, "w") as _kf:
-        _kf.write(ACCESS_KEY.strip())
-    print(f"🔑 Chave persistida em {_key_path}")
-    print("   Os notebooks com o assistente AI vão pegar a chave automaticamente.")
-except Exception as _exc:
-    print(f"⚠️  Não consegui persistir a chave ({_exc}).")
-    print("   No notebook do assistente, defina SKILL_ACCESS_KEY = '...' manualmente.")
+print(f"✅ Gravados {len(written)} arquivos em {target_root}\n")
 
 
 # Agrupa por idioma para imprimir bonitinho
@@ -160,7 +153,7 @@ for rel_path in written:
     by_lang.setdefault(lang, []).append(name)
 
 for lang, names in sorted(by_lang.items()):
-    print(f"📂 {lang}/ ({len(names)} notebooks)")
+    print(f"📂 {lang}/ ({len(names)} arquivos)")
     for name in sorted(names):
         print(f"   - {name}")
 
@@ -170,5 +163,5 @@ for lang, names in sorted(by_lang.items()):
 # MAGIC <div style="background:linear-gradient(135deg,#2A9D8F,#0077B6);color:#fff;padding:28px 32px;border-radius:14px;font-family:-apple-system,sans-serif;margin:24px 0;text-align:center">
 # MAGIC   <div style="font-size:2.4em;margin-bottom:8px">🎉</div>
 # MAGIC   <h2 style="margin:0 0 12px;color:#fff;font-size:1.6em;border:none">Tudo pronto!</h2>
-# MAGIC   <p style="margin:0;font-size:1.05em;opacity:.95;line-height:1.55">Abra a pasta <strong>pyspark_free/</strong> no seu workspace.<br>Comece pelo <code>pt_br/00_auxiliar_gerador_dados_para_ingestao.py</code> e siga a ordem dos números.<br><br>Para usar o assistente AI, em qualquer notebook: <code>%run ./_assistant_runtime</code> e depois <code>chat("sua pergunta")</code>. Funciona em Databricks Free com a mesma chave do bundle.</p>
+# MAGIC   <p style="margin:0;font-size:1.05em;opacity:.95;line-height:1.55">Abra a pasta <strong>pyspark_free/</strong> no seu workspace.<br>Comece pelo <code>pt_br/00_auxiliar_gerador_dados_para_ingestao.py</code> e siga a ordem dos números.<br><br>No topo de cada caderno, a seção do Genie Code mostra como usar o Genie como parceiro de estudos.</p>
 # MAGIC </div>
