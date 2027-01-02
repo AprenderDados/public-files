@@ -1,9 +1,9 @@
 # Databricks notebook source
 # MAGIC %md-sandbox
-# MAGIC <div style="background:linear-gradient(135deg,#6B3FA0 0%,#0077B6 100%);color:#fff;padding:44px 38px;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 24px rgba(107,63,160,.25)">
-# MAGIC   <div style="font-size:.85em;text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:8px">Gen AI Engineer Associate · bootstrap · ~2 min</div>
+# MAGIC <div style="background:linear-gradient(135deg,#E9E2F1 0%,#D9EBF4 100%);color:#201330;border-left:8px solid #6B3FA0;padding:44px 38px;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+# MAGIC   <div style="font-size:.85em;text-transform:uppercase;letter-spacing:.12em;color:#6E41A5;margin-bottom:8px">Gen AI Engineer Associate · bootstrap · ~2 min</div>
 # MAGIC   <h1 style="font-size:2.4em;margin:0 0 14px;line-height:1.15;font-weight:700">Download the full course (EN)</h1>
-# MAGIC   <p style="margin:0;font-size:1.1em;opacity:.95;line-height:1.55">This notebook is your entry point. Paste your <strong>access key</strong> and run all cells. The <strong>course notebooks and the Genie Code skill</strong> will appear in your workspace.</p>
+# MAGIC   <p style="margin:0;font-size:1.1em;line-height:1.55">This notebook is your entry point. Paste your <strong>access key</strong> and run all cells. The <strong>course notebooks and the Genie Code skill</strong> will appear in your workspace.</p>
 # MAGIC </div>
 
 # COMMAND ----------
@@ -161,8 +161,8 @@ for lang, names in sorted(by_lang.items()):
 # COMMAND ----------
 
 # MAGIC %md-sandbox
-# MAGIC <div style="background:linear-gradient(135deg,#6B3FA0,#0077B6);color:#fff;padding:28px 32px;border-radius:14px;font-family:-apple-system,sans-serif;margin:24px 0;text-align:center">
+# MAGIC <div style="background:linear-gradient(135deg,#E9E2F1 0%,#D9EBF4 100%);color:#201330;border-top:6px solid #6B3FA0;padding:28px 32px;border-radius:14px;font-family:-apple-system,sans-serif;margin:24px 0;text-align:center">
 # MAGIC   <div style="font-size:2.4em;margin-bottom:8px">🎉</div>
-# MAGIC   <h2 style="margin:0 0 12px;color:#fff;font-size:1.6em;border:none">All set!</h2>
-# MAGIC   <p style="margin:0;font-size:1.05em;opacity:.95;line-height:1.55">Open the <strong>gen_ai_engineer/</strong> folder in your workspace.<br>Start with the first notebook in <code>en/</code> and follow the numbering order.<br><br>At the top of each notebook, the Genie Code section shows how to use Genie as your study partner.</p>
+# MAGIC   <h2 style="margin:0 0 12px;color:#201330;font-size:1.6em;border:none">All set!</h2>
+# MAGIC   <p style="margin:0;font-size:1.05em;line-height:1.55">Open the <strong>gen_ai_engineer/</strong> folder in your workspace.<br>Start with the first notebook in <code>en/</code> and follow the numbering order.<br><br>At the top of each notebook, the Genie Code section shows how to use Genie as your study partner.</p>
 # MAGIC </div>
